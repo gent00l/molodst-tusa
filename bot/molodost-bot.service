@@ -1,4 +1,4 @@
-# /etc/systemd/system/molodost-bot.service on the molodostusa.eu VPS. Secrets: /etc/molodost-bot.env (BOT_TOKEN, ADMIN_IDS).
+# /etc/systemd/system/molodost-bot.service on the molodostusa.eu VPS. Secrets: /etc/molodost-bot.env (BOT_TOKEN, BOT_PASSWORD, ADMIN_IDS).
 [Unit]
 Description=MOLODST TUSA site editor Telegram bot
 After=network-online.target

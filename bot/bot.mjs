@@ -1,14 +1,18 @@
 // Telegram bot that edits the site's content.json (events, "О нас", merch texts, links).
 // No dependencies: Node 18+, long polling. Env: BOT_TOKEN, ADMIN_IDS (comma-separated Telegram user ids),
-// DATA_DIR (where content.json and uploads/ live, served by Caddy), SEED (content.json to start from), SITE_URL.
+// BOT_PASSWORD (sending it grants admin), DATA_DIR (where content.json and uploads/ live, served by Caddy), SEED (content.json to start from), SITE_URL.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as C from './content.mjs';
 
-const { BOT_TOKEN, ADMIN_IDS = '', DATA_DIR = '/var/lib/molodost-bot', SEED, SITE_URL = 'https://molodostusa.eu' } = process.env;
+const { BOT_TOKEN, BOT_PASSWORD = '', ADMIN_IDS = '', DATA_DIR = '/var/lib/molodost-bot', SEED, SITE_URL = 'https://molodostusa.eu' } = process.env;
 if (!BOT_TOKEN) throw new Error('BOT_TOKEN is not set');
-const ADMINS = new Set(ADMIN_IDS.split(',').map(s => s.trim()).filter(Boolean));
 const FILE = join(DATA_DIR, 'content.json');
+const ADMINS_FILE = join(DATA_DIR, 'admins.json'); // ids that entered the password
+const ADMINS = new Set([
+  ...ADMIN_IDS.split(',').map(s => s.trim()).filter(Boolean),
+  ...(existsSync(ADMINS_FILE) ? JSON.parse(readFileSync(ADMINS_FILE, 'utf8')) : []),
+]);
 const UPLOADS = join(DATA_DIR, 'uploads');
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
@@ -156,7 +160,18 @@ async function handle(u) {
   if (!msg || !from || msg.chat.type !== 'private') return;
   const chat = msg.chat.id;
   if (u.callback_query) await tg('answerCallbackQuery', { callback_query_id: u.callback_query.id }).catch(() => {});
-  if (!ADMINS.has(String(from.id))) return console.log(`denied ${from.id} @${from.username ?? '-'}`), send(chat, `Нет доступа. Твой Telegram id: ${from.id} — передай его админу сайта.`);
+  if (!ADMINS.has(String(from.id))) {
+    if (!BOT_PASSWORD || u.message?.text?.trim() !== BOT_PASSWORD) {
+      console.log(`denied ${from.id} @${from.username ?? '-'}`);
+      return send(chat, 'Введи пароль, чтобы править сайт.');
+    }
+    ADMINS.add(String(from.id));
+    writeFileSync(ADMINS_FILE, JSON.stringify([...ADMINS]));
+    console.log(`admin added ${from.id} @${from.username ?? '-'}`);
+    await tg('deleteMessage', { chat_id: chat, message_id: u.message.message_id }).catch(() => {}); // don't leave the password in the chat
+    await send(chat, 'Пароль верный ✅');
+    return mainMenu(chat);
+  }
   return u.callback_query ? onCallback(chat, u.callback_query.data ?? '') : onMessage(chat, u.message);
 }
 
