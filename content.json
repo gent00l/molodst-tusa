@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "heroSub": "Русскоязычные тусы в городах Европы",
+    "about": "Молодость Туса — это проект, который мы создали, чтобы собирать своих людей в разных городах и делать настоящие тусовки. Без лишнего пафоса и сложных правил. Просто музыка, энергия, танцы, крики, знакомые лица и люди, с которыми можно быть собой.\n\nМы хотим создавать место, где неважно, откуда ты приехал и давно ли ты в этом городе. Ты приходишь один — а уходишь уже со своими. Мы делаем не просто вечеринки. Мы создаём своё движение и собираем его в разных городах Европы.",
+    "merchTitle": "Футболка MOLODST' TUSA",
+    "merchDesc": "Чёрная, красная вышивка на груди",
+    "merchPrice": "25 €",
+    "merchNote": "Откроется чат с @lightsoundj — там уточним размер.",
+    "notifyText": "Дату и старт продаж объявим в Telegram-канале."
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/molodostusa/",
+    "telegram": "https://t.me/molodostusamilan",
+    "merch": "https://t.me/lightsoundj?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B5%D1%80%D1%87%20MOLODST%20TUSA"
+  },
+  "events": [
+    {
+      "id": "milano",
+      "city": "MILANO",
+      "line": "Superlove · 30.10 · 23:00–06:00",
+      "title": "Milano | Пятница",
+      "date": "30 окт 2026",
+      "place": "Superlove, Милан · 20 € · 18+",
+      "status": "soldout",
+      "url": "",
+      "photo": "photo-2.jpg"
+    },
+    {
+      "id": "budapest",
+      "city": "BUDAPEST",
+      "line": "Дата скоро",
+      "title": "Budapest",
+      "date": "Дата скоро",
+      "place": "Будапешт",
+      "status": "soon",
+      "url": "",
+      "photo": ""
+    },
+    {
+      "id": "madrid",
+      "city": "MADRID",
+      "line": "Дата скоро",
+      "title": "Madrid",
+      "date": "Дата скоро",
+      "place": "Мадрид",
+      "status": "soon",
+      "url": "",
+      "photo": "",
+      "color": "ink"
+    }
+  ]
+}

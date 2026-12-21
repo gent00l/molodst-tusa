@@ -1,0 +1,18 @@
+# /etc/systemd/system/molodost-bot.service on the molodostusa.eu VPS. Secrets: /etc/molodost-bot.env (BOT_TOKEN, ADMIN_IDS).
+[Unit]
+Description=MOLODST TUSA site editor Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=molodostbot
+WorkingDirectory=/var/www/molodst-tusa/bot
+EnvironmentFile=/etc/molodost-bot.env
+Environment=DATA_DIR=/var/lib/molodost-bot
+Environment=SEED=/var/www/molodst-tusa/content.json
+ExecStart=/usr/bin/node bot.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

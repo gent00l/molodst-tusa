@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOLODST TUSA — русскоязычные тусы в Европе</title>
-<meta name="description" content="MOLODST TUSA — вечеринки. Milano, Superlove, 30.10.2026. Budapest и Madrid — скоро.">
+<meta name="description" content="MOLODST TUSA — вечеринки. Ближайшие тусы в городах Европы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261020b">
+<link rel="stylesheet" href="style.css?v=20261221a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,7 +28,7 @@
     <a class="nav-wide" href="#about">О нас</a>
   </nav>
   <nav class="topbar-right">
-    <a href="https://ra.co/events/2548928" target="_blank" rel="noopener">Билеты</a>
+    <a href="#events">Билеты</a>
   </nav>
 </header>
 
@@ -41,9 +41,8 @@
   <div class="hero-shade"></div>
   <div class="hero-content">
     <h1>МОЛОДОСТЬ<br>ТУСА</h1>
-    <p class="hero-sub">Русскоязычные тусы в городах Европы</p>
+    <p class="hero-sub" data-text="heroSub">Русскоязычные тусы в городах Европы</p>
     <a class="btn" href="#events"><svg><use href="#i-pin"/></svg>Найти тусу</a>
-    <a class="textlink" href="https://ra.co/events/2548928" target="_blank" rel="noopener">Смотреть на Resident Advisor <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -52,8 +51,8 @@
     <h2>Ближайшие</h2>
   </div>
 
-  <div class="grid">
-    <a class="card" href="https://ra.co/events/2548928" target="_blank" rel="noopener">
+  <div class="grid" id="eventsGrid">
+    <div class="card">
       <div class="tile tile-photo">
         <img src="photo-2.jpg" alt="">
         <div class="tile-art">
@@ -70,7 +69,7 @@
         </div>
         <span class="card-action sold-out"><svg><use href="#i-ticket"/></svg>Sold out</span>
       </div>
-    </a>
+    </div>
 
     <button class="card notify" data-city="BUDAPEST">
       <div class="tile tile-red">
@@ -116,11 +115,11 @@
     <div class="tile"><img src="merch-1.jpg" alt="Чёрная футболка MOLODST' TUSA с красной вышивкой"></div>
     <div class="tile"><img src="merch-2.jpg" alt="Футболка MOLODST' TUSA на человеке"></div>
     <div class="merch-info">
-      <p class="card-title">Футболка MOLODST' TUSA</p>
-      <p class="card-place">Чёрная, красная вышивка на груди</p>
-      <p class="merch-price">25 €</p>
-      <a class="btn" href="https://t.me/lightsoundj?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B5%D1%80%D1%87%20MOLODST%20TUSA" target="_blank" rel="noopener">Купить в Telegram</a>
-      <p class="card-place merch-note">Откроется чат с @lightsoundj — там уточним размер.</p>
+      <p class="card-title" data-text="merchTitle">Футболка MOLODST' TUSA</p>
+      <p class="card-place" data-text="merchDesc">Чёрная, красная вышивка на груди</p>
+      <p class="merch-price" data-text="merchPrice">25 €</p>
+      <a class="btn" data-link="merch" href="https://t.me/lightsoundj?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B5%D1%80%D1%87%20MOLODST%20TUSA" target="_blank" rel="noopener">Купить в Telegram</a>
+      <p class="card-place merch-note" data-text="merchNote">Откроется чат с @lightsoundj — там уточним размер.</p>
     </div>
   </div>
 </section>
@@ -149,7 +148,7 @@
   <div class="section-head">
     <h2>О нас</h2>
   </div>
-  <div class="about-cols">
+  <div class="about-cols" id="aboutText">
     <p>Молодость Туса — это проект, который мы создали, чтобы собирать своих людей в разных городах и делать настоящие тусовки. Без лишнего пафоса и сложных правил. Просто музыка, энергия, танцы, крики, знакомые лица и люди, с которыми можно быть собой.</p>
     <p>Мы хотим создавать место, где неважно, откуда ты приехал и давно ли ты в этом городе. Ты приходишь один — а уходишь уже со своими. Мы делаем не просто вечеринки. Мы создаём своё движение и собираем его в разных городах Европы.</p>
   </div>
@@ -160,9 +159,8 @@
 <footer>
   <img src="logo.png" alt="MOLODST TUSA">
   <nav>
-    <a href="https://www.instagram.com/molodostusa/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://t.me/molodostusamilan" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://ra.co/events/2548928" target="_blank" rel="noopener">Resident Advisor</a>
+    <a data-link="instagram" href="https://www.instagram.com/molodostusa/" target="_blank" rel="noopener">Instagram</a>
+    <a data-link="telegram" href="https://t.me/molodostusamilan" target="_blank" rel="noopener">Telegram</a>
   </nav>
   <span>© 2026 MOLODST TUSA · 3D «Flare» by <a href="https://sketchfab.com/FrodoUndead" target="_blank" rel="noopener">FrodoUndead</a>, CC-BY-4.0</span>
 </footer>
@@ -171,17 +169,17 @@
   <div class="modal-box">
     <button class="modal-close" id="close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
     <h3 id="modalCity">BUDAPEST</h3>
-    <p id="modalText">Дату и старт продаж объявим в Telegram-канале.</p>
-    <a class="btn" id="modalLink" href="https://t.me/molodostusamilan" target="_blank" rel="noopener">Подписаться в Telegram</a>
+    <p id="modalText" data-text="notifyText">Дату и старт продаж объявим в Telegram-канале.</p>
+    <a class="btn" id="modalLink" data-link="telegram" href="https://t.me/molodostusamilan" target="_blank" rel="noopener">Подписаться в Telegram</a>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="script.js?v=20261020b"></script>
-<script src="fire.js?v=20261020b"></script>
+<script src="script.js?v=20261221a"></script>
+<script src="fire.js?v=20261221a"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script type="module" src="hero3d.js?v=20261020b"></script>
+<script type="module" src="hero3d.js?v=20261221a"></script>
 </body>
 </html>
