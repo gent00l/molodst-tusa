@@ -3,16 +3,18 @@
 // BOT_PASSWORD (sending it grants admin), DATA_DIR (where content.json and uploads/ live, served by Caddy), SEED (content.json to start from), SITE_URL.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import * as C from './content.mjs';
 
 const { BOT_TOKEN, BOT_PASSWORD = '', ADMIN_IDS = '', DATA_DIR = '/var/lib/molodost-bot', SEED, SITE_URL = 'https://molodostusa.eu' } = process.env;
 if (!BOT_TOKEN) throw new Error('BOT_TOKEN is not set');
 const FILE = join(DATA_DIR, 'content.json');
-const ADMINS_FILE = join(DATA_DIR, 'admins.json'); // ids that entered the password
-const ADMINS = new Set([
-  ...ADMIN_IDS.split(',').map(s => s.trim()).filter(Boolean),
-  ...(existsSync(ADMINS_FILE) ? JSON.parse(readFileSync(ADMINS_FILE, 'utf8')) : []),
-]);
+// Password grants are tied to the password's hash, so changing BOT_PASSWORD revokes them all.
+const ADMINS_FILE = join(DATA_DIR, 'admins.json');
+const PASS_TAG = createHash('sha256').update(BOT_PASSWORD).digest('hex').slice(0, 16);
+const grants = Object.fromEntries(Object.entries(existsSync(ADMINS_FILE) ? JSON.parse(readFileSync(ADMINS_FILE, 'utf8')) : {})
+  .filter(([, tag]) => BOT_PASSWORD && tag === PASS_TAG));
+const ADMINS = new Set([...ADMIN_IDS.split(',').map(s => s.trim()).filter(Boolean), ...Object.keys(grants)]);
 const UPLOADS = join(DATA_DIR, 'uploads');
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
@@ -166,7 +168,8 @@ async function handle(u) {
       return send(chat, 'Введи пароль, чтобы править сайт.');
     }
     ADMINS.add(String(from.id));
-    writeFileSync(ADMINS_FILE, JSON.stringify([...ADMINS]));
+    grants[from.id] = PASS_TAG;
+    writeFileSync(ADMINS_FILE, JSON.stringify(grants));
     console.log(`admin added ${from.id} @${from.username ?? '-'}`);
     await tg('deleteMessage', { chat_id: chat, message_id: u.message.message_id }).catch(() => {}); // don't leave the password in the chat
     await send(chat, 'Пароль верный ✅');
