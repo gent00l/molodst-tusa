@@ -156,7 +156,7 @@ async function handle(u) {
   if (!msg || !from || msg.chat.type !== 'private') return;
   const chat = msg.chat.id;
   if (u.callback_query) await tg('answerCallbackQuery', { callback_query_id: u.callback_query.id }).catch(() => {});
-  if (!ADMINS.has(String(from.id))) return send(chat, `Нет доступа. Твой Telegram id: ${from.id} — передай его админу сайта.`);
+  if (!ADMINS.has(String(from.id))) return console.log(`denied ${from.id} @${from.username ?? '-'}`), send(chat, `Нет доступа. Твой Telegram id: ${from.id} — передай его админу сайта.`);
   return u.callback_query ? onCallback(chat, u.callback_query.data ?? '') : onMessage(chat, u.message);
 }
 
